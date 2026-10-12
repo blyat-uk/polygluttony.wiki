@@ -26,12 +26,16 @@ The [episode window](Translating#watching-an-episode-live) marks the same lines 
 
 **`DRIFT`** means the translation wandered away from the original. You'll see one of two things:
 
-- *"drift score … (threshold 0.7)"*: the automatic comparison found the translation going off track from this line on. Questions stopped being questions, glossary terms went missing, lines came out far too long or short.
+- *"the translation starts drifting from the original here"*: the automatic comparison found the translation going off track from this line on. Questions stopped being questions, glossary terms went missing, lines came out far too long or short.
 - A sentence from the verify model, explaining why this line has nothing to do with its source.
 
 **`UNTRANSLATED`** means *"line was not translated"*: the model kept getting this line wrong, so Polygluttony gave up on it. **The line is left out of the `.warning.` file.** You'll have to add it yourself. A file lists the first 10 of these, then *"…and N more untranslated lines"*.
 
 ## What the checks cover, and what they don't
+
+**What the automatic checks look for**, under the file list on the Translate page, sums it up:
+
+![What the automatic checks look for: drift, and lines that couldn't be translated](images/translate-checks.png)
 
 Polygluttony already tried to fix every issue you see. Flagged parts were translated again, up to twice, before the file was saved.
 

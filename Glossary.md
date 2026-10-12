@@ -21,7 +21,7 @@ Open your folder, then **Glossary** (or **Build a glossary** on the Project page
 
 **Generate from these subtitles** is the usual choice. It scans the files selected on the Project page. Two options:
 
-- **Clean up & standardize** (on by default): merges duplicate names and fixes inconsistent spellings, using your **Normalize** model.
+- **Clean up & standardize** (on by default): fixes inconsistent spellings and drops terms too generic to be useful, using your **Normalize** model.
 - **Look up established names online** (off by default): your **Web search** model looks up the names fans already use for this show on wikis and databases. A box appears where you type the show's name on the first line, plus any wiki links or notes. This option is greyed out until a model that can search is set up in [Connections](Connecting-a-Model#web-search).
 
 Press **Generate glossary →** and watch the terms arrive, sorted into their categories:
@@ -72,7 +72,7 @@ When new episodes arrive, select them on the Project page, then **Update glossar
 - **Re-generate from scratch:** throws the current glossary away and builds a new one. Your current glossary is saved first as `glossary.prev.json`.
 
 > [!CAUTION]
-> With **Look up established names online** ticked, the lookup goes over the *whole* glossary, and its answers win. Even in **Append** mode it can change existing terms, including your own edits. Leave it unticked when you append to a glossary you've corrected by hand.
+> With **Look up established names online** ticked, the lookup goes over the *whole* glossary, and its answers win. Even in **Append** mode it can change existing terms, including your own edits; the Append card says so while it's ticked. Leave it unticked when you append to a glossary you've corrected by hand.
 
 **Getting the old glossary back:** `glossary.prev.json` holds one backup, so each re-generate or import replaces the last one. Bring it back with **Import glossary…** and pick `glossary.prev.json`. The glossary it replaces becomes the new backup, so nothing is lost either way.
 

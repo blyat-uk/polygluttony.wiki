@@ -40,7 +40,7 @@ The window follows the batch being sent. Scroll away and a **Jump to live** butt
 
 ## When it's done
 
-![After the run: Translated 2 files, 2 clean; the checks explained; the log panel open](images/translate-done.png)
+![After the run: Translated 2 files — 2 clean, both marked Done](images/translate-done.png)
 
 A summary line tells you how it went: *Translated 2 files — 2 clean.* Each translation is saved next to its source, as `name.eng.ass`, or `name.warning.eng.ass` if issues remain. For what to do with **Needs a look**, see [Reading the results](Reading-the-Results).
 
@@ -58,6 +58,8 @@ A summary line tells you how it went: *Translated 2 files — 2 clean.* Each tra
 ## Logs
 
 **Logs** at the bottom right opens a panel with what's happening under the hood: lines parsed, each request with its time and token counts, clean-up results, and why a part was retranslated. It keeps the last 500 lines, clears when a new run starts, and isn't saved anywhere.
+
+![The log panel: lines parsed, then each request with its model, time and tokens](images/translate-logs.png)
 
 ## One job at a time
 

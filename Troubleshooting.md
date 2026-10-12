@@ -139,7 +139,7 @@ Make it executable (`chmod +x`). If it still won't start, install FUSE 2 (`libfu
 
 [Open an issue](https://github.com/blyat-uk/polygluttony/issues) and include:
 
-- the version, shown at the bottom right of the window (`core 2.0.0`, for example);
+- the version, shown at the bottom right of the window (`core 2.1.0`, for example);
 - your OS;
 - the provider and model of the step that went wrong;
 - the relevant lines from **Logs** (select and copy them). Leave out anything you'd rather keep private.

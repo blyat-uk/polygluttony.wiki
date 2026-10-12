@@ -14,7 +14,7 @@ You can change both on the **Project** page.
 A glossary is a list of names and terms with one agreed translation each, so 叶长生 is "Ye Changsheng" in every episode. Polygluttony builds it with up to three AI steps:
 
 1. **Extract names** reads every line and pulls out characters, places, techniques, items, organizations and cultivation terms.
-2. **Normalize** merges duplicates and fixes inconsistent spellings.
+2. **Normalize** fixes inconsistent spellings and drops terms too generic to be useful.
 3. **Web search** (optional) looks up the names fans already use for this show, so your glossary matches the wikis.
 
 The result is a `glossary.json` in your folder. You can edit it in the app or in any text editor. More: [The glossary](Glossary).
@@ -47,7 +47,7 @@ Each of the five jobs above is a "step" on the **Connections** page. They can al
 | Step | Part of | What it does |
 |---|---|---|
 | **Extract names** | Glossary | Finds names and terms in your subtitles |
-| **Normalize** | Glossary | Merges duplicates, fixes spellings |
+| **Normalize** | Glossary | Fixes spellings, drops generic terms |
 | **Web search** | Glossary | Looks up names fans already use (optional) |
 | **Translate** | Translation | Every line, plus clean-up passes |
 | **Verify** | Translation | Checks each file, flags lines to redo |
