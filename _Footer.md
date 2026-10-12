@@ -1,0 +1,1 @@
+[Polygluttony](https://github.com/blyat-uk/polygluttony) · [Website](https://pg.blyat.uk) · [Releases](https://github.com/blyat-uk/polygluttony/releases) · [Issues](https://github.com/blyat-uk/polygluttony/issues) · MIT licensed
