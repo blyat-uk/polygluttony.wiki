@@ -18,7 +18,7 @@ It works best for **Chinese → English** donghua, where it has a dedicated prom
 | 🚀 **[Getting started](Getting-Started)** | Install, connect a model, translate your first episode |
 | 💻 **[Platform notes](Platform-Notes)** | The first launch on Windows, macOS and Linux |
 | 🧭 **[How it works](How-It-Works)** | What happens between opening a folder and getting translated files |
-| 🔌 **[Connecting a model](Connecting-a-Model)** | Providers, API keys, local models, one model per step, tuning |
+| 🔌 **[Connecting a model](Connecting-a-Model)** | Providers, API keys, local models, one model per step, tuning, moving to another computer |
 | ⚖️ **[Choosing a model](Choosing-a-Model)** | Which model for which job, and what it costs you |
 | 📁 **[Folders & files](Folders-and-Files)** | What gets read, what gets written, and what happens to your tags |
 | 🌐 **[Languages](Languages)** | The 15 languages, and what's different about Chinese → English |

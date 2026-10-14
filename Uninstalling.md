@@ -1,3 +1,6 @@
+> [!TIP]
+> Reinstalling, or moving to a new computer? Click **Export…** on the **Connections** page first. Importing that file later brings back your models, keys, step settings and edited prompts. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+
 Remove the app the usual way for your system:
 
 - **Windows:** Settings → Apps → **Polygluttony** → Uninstall. The uninstaller offers **Delete the application data**; tick it to remove your settings and keys too.

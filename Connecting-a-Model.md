@@ -96,6 +96,29 @@ Good to know:
 - The timeout restarts every time part of the answer arrives, so a long answer that keeps streaming doesn't time out.
 - When a provider says you're sending too much (HTTP 429), Polygluttony halves the requests in flight and climbs back up after 5 successes in a row.
 
+## Moving to another computer
+
+Your setup fits in one file, so you don't have to connect everything again on a new computer or after a reinstall.
+
+1. On the old computer, open **Connections**, click **Export…** at the top right, and choose where to save `polygluttony-export-YYYY-MM-DD.zip`.
+2. Copy that file to the new computer.
+3. There, open **Connections**, click **Import…** and pick the file. On a fresh install, you can also click **Import your setup** under the provider tiles.
+
+**The file holds** your models with their API keys, which model each step uses (with its Thinking and Tuning), your default languages, and the prompts you changed on the [Prompts](Custom-Prompts) page.
+
+**It leaves out** recent folders, and each folder's languages, tone, world type and file selection. Glossaries live in your subtitle folders, so they move when you copy the folders.
+
+If the new computer already has models or edited prompts, Polygluttony asks first and shows what the file holds:
+
+![Replace your setup? The file holds Claude Sonnet 5.5, Claude Opus 5.5 and Claude Haiku 5.5, and 2 edited prompts](images/setup-import.png)
+
+**Replace** swaps all of that for the file's version. A prompt you edited on this computer but not in the file goes back to its default. There's no undo, so if you might want this computer's setup back, export it first.
+
+The whole file is checked before anything changes. If it isn't a Polygluttony export, or it came from a newer version, you get a message and nothing is touched. See [Troubleshooting](Troubleshooting#importing-a-setup).
+
+> [!WARNING]
+> The file holds your API keys as plain text, like `config.json` does. Keep it somewhere private, and delete it once you've imported it.
+
 ## Where your keys are kept
 
-Keys are saved in `config.json` in Polygluttony's data folder, on your computer only, as plain text. Anyone who can read your user files can read them. See [Privacy & your data](Privacy-and-Your-Data#your-api-keys).
+Keys are saved in `config.json` in Polygluttony's data folder, on your computer only, as plain text. Anyone who can read your user files can read them. An exported setup file holds them too. See [Privacy & your data](Privacy-and-Your-Data#your-api-keys).

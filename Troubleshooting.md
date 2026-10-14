@@ -32,6 +32,34 @@ Polygluttony couldn't get through to the provider at all. Check your connection,
 It needs a model that can search the web. In **Connections**, turn on **Web search**, or give the Web search step a Claude, Gemini or OpenAI model. Local models can't search. See [Connecting a model → Web search](Connecting-a-Model#web-search).
 </details>
 
+## Importing a setup
+
+Nothing changes when an import fails, except in the last case below. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+
+<details>
+<summary><b>"This isn't a Polygluttony export."</b></summary>
+
+The file wasn't made by **Export…**, or it was damaged on the way. Pick the `.zip` exactly as Polygluttony saved it, without unzipping and re-zipping it. If that still fails, export again on the other computer.
+</details>
+
+<details>
+<summary><b>"This export was made by a newer Polygluttony."</b></summary>
+
+The file comes from a newer version than the one on this computer. Install the [latest release](https://github.com/blyat-uk/polygluttony/releases/latest), then import it again.
+</details>
+
+<details>
+<summary><b>"The edited "…" prompt in this export can't be used"</b></summary>
+
+One of the edited prompts in the file won't work in this version, for example because it's missing a placeholder this version needs. On the other computer, fix that prompt or reset it on the **Prompts** page, then export again.
+</details>
+
+<details>
+<summary><b>"Your connections were imported, but the prompts couldn't be"</b></summary>
+
+Your models, keys and settings are in, but the edited prompts couldn't be written to Polygluttony's data folder. The message says why, often a full disk or a folder you can't write to. Fix that, then import the same file again.
+</details>
+
 ## Folders
 
 <details>

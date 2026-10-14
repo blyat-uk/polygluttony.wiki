@@ -30,6 +30,9 @@ Polygluttony doesn't come with an AI model. You connect your own.
 
 That one model now does every step. You can give steps their own models later. More: [Connecting a model](Connecting-a-Model).
 
+> [!TIP]
+> Already set up on another computer? Export your setup there, then click **Import your setup** under the provider tiles. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+
 ## 3. Open a folder
 
 Click **Open folder** and pick a folder of `.ass` files, or drag the folder onto the window. Polygluttony reads the `.ass` files directly in that folder (not in subfolders). It then works out the source language and, for Chinese, the kind of story it is.

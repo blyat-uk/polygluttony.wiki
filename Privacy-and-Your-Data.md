@@ -35,6 +35,8 @@ Keys are stored in `config.json` in Polygluttony's data folder (below), **as pla
 
 There's one saved key per cloud provider. Removing the last model from a provider deletes its key.
 
+**Connections → Export…** writes your keys into the export file, also as plain text. That file never leaves your computer unless you move it. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+
 ## Where your data lives
 
 | OS | Polygluttony's data folder |
