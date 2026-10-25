@@ -13,84 +13,207 @@ Glossaries work with **Chinese sources**. Each folder has its own, saved as `glo
 | **Items** | Objects: weapons, pills, artifacts, treasures |
 | **Organizations** | Groups: clans, sects, factions, dynasties |
 
-## Building your first glossary
+## Built as part of Translate
 
-Open your folder, then **Glossary** (or **Build a glossary** on the Project page). With no glossary yet, you get two ways to start:
+You don't have to build a glossary by hand. On **Episodes**, when the source is Chinese, a tick sits next to the gold button:
 
-![Build your glossary: generate from these subtitles, or import from existing translations](images/glossary-create.png)
+| The folder… | The tick | The button |
+|---|---|---|
+| has no glossary yet | **Build a glossary first** | **Build glossary, then translate 3 episodes** |
+| has one, but a ticked episode isn't in it | **Add 1 episode to the glossary first** | **Update glossary, then translate 1 episode** |
+| has one that covers every ticked episode | no tick | **Translate 1 episode** |
 
-**Generate from these subtitles** is the usual choice. It scans the files selected on the Project page. Two options:
+![Episodes in a new folder: the glossary row says none yet, and the button reads Build glossary, then translate 4 episodes, with the tick beside it](images/episodes.png)
 
-- **Clean up & standardize** (on by default): fixes inconsistent spellings and drops terms too generic to be useful, using your **Normalize** model.
-- **Look up established names online** (off by default): your **Web search** model looks up the names fans already use for this show on wikis and databases. A box appears where you type the show's name on the first line, plus any wiki links or notes. This option is greyed out until a model that can search is set up in [Connections](Connecting-a-Model#web-search).
+The tick is on by default. Untick it and the button goes back to **Translate 3 episodes**; Polygluttony remembers that for the folder.
 
-Press **Generate glossary →** and watch the terms arrive, sorted into their categories:
+The glossary step reads only the ticked episodes, with **Tidy up** on and **Look up names online** off (the same defaults as [Build glossary](#building-it-on-its-own)). Only new terms are added. Every term already in the glossary keeps its translation, including the ones you edited.
 
-![A glossary build in progress: 42 terms found so far, chips filling six category lanes](images/glossary-building.png)
+### While it runs
 
-The glossary is saved after every batch, so cancelling never throws away what was already found. When it's done, a **Glossary changes** dialog lists everything that was added.
+![The glossary step running: Build the glossary, then Translate 3 episodes, Step 1 of 2, with episodes marked Reading names… and Names read](images/episodes-glossary-step.png)
 
-![The Glossary changes dialog after a build: 43 terms added](images/glossary-changes.png)
+- The banner shows the two steps, "Build the glossary" (or "Update the glossary") and "Translate 3 episodes", and says "Step 1 of 2".
+- The episode being read shows **Reading names…**, the ones already read **Names read**, the rest **Waiting**.
+- **Stop** during step 1 keeps the terms found so far and translates nothing.
+- If the glossary step fails, the banner says why, with **Open Models** and **Try again**. Nothing is translated.
+- When it's all done, the banner starts with the glossary, e.g. "Glossary built with 12 terms. Translated 3 episodes — …". **Check the new terms** opens the Glossary on just the new ones.
+
+If some batches of names fail, translation still goes ahead with what came back, and the banner says so. Those episodes are offered again next time.
+
+### The glossary row
+
+Above the episode list, one row says where the glossary stands:
+
+| The row says | Button | Meaning |
+|---|---|---|
+| Glossary · none yet | **Build it on its own…** | There's no glossary. The button opens [Build glossary](#building-it-on-its-own). |
+| Glossary · 12 terms · covers 3 of 4 episodes | **Open** | It also names a ticked episode that isn't in it yet. |
+| Glossary · 12 terms · covers all 4 episodes | **Open** | Every episode has been read for names. |
+| Glossary · has a mistake on line 14 | **Fix it** | `glossary.json` can't be read. See [below](#when-glossaryjson-has-a-mistake). |
+
+### New episodes
+
+Copy the new episodes into the folder and open it (or press **Rescan**). They have no translation yet, so they're ticked for you. The tick now reads **Add 1 episode to the glossary first**, and the button **Update glossary, then translate 1 episode**.
+
+![A new episode in a folder with a glossary: the row says it isn't in the glossary yet, and the button reads Update glossary, then translate 1 episode](images/episodes-new-episode.png)
+
+The glossary row names the episode that isn't in it yet. Translate it without updating the glossary, and new names there may not match the rest.
+
+### Glossaries made with 2.x
+
+A glossary built before 3.0.0 has no record of which episodes it read. Polygluttony counts every episode that already has a translation as read, so only the new ones are offered. The row shows the term count but no "covers" count. The same goes for an imported glossary. [Rebuild from scratch](#rebuild-from-scratch) starts a full record.
+
+An old `glossary.prev.json` from 2.x shows up as one more entry in [Restore an earlier version…](#undo-and-earlier-versions).
+
+## Building it on its own
+
+Build it on its own when you want **Look up names online** in the first build, want to read other episodes, or want to start from translations or a glossary you already have. Open **Glossary** in a folder with no glossary, or press **Build it on its own…** on the glossary row.
+
+![Build glossary: episodes to read, the Tidy up and Look up names online options, and other ways to start](images/glossary-build.png)
+
+- **Episodes to read:** all ticked to start with. This list is separate from what's ticked on Episodes.
+- **Tidy up** (on by default): fixes inconsistent spellings and drops terms too generic to be useful, using your **Tidy up** model.
+- **Look up names online** (off by default): searches the web for the names fans of this show already use. Tick it and check the show name; the box starts with the folder's name. It's greyed out until a model that can search the web is set up on [Models](Connecting-a-Model#look-up-names-online).
+
+Press **Build glossary** and watch the terms arrive, sorted into their categories:
+
+![A glossary build in progress: the terms found so far, filling six category lanes](images/glossary-building.png)
+
+The glossary is saved after every batch, so **Stop** keeps everything found so far. When it's done, every term carries a **NEW** tag, and the header offers **Next: Translate episodes →**.
 
 ## Start from translations you already have
 
-If you have earlier episodes or a previous season translated the way you like, use them to steer the new glossary:
+If you have earlier episodes or a previous season translated the way you like, use them to steer the names:
 
-- Click **Choose files…** under **Import from existing translations** and pick those translated `.ass` files, **or**
-- put them in a folder named `ref` inside your folder, or one or two levels above it. Polygluttony picks it up by itself and shows **ref/ folder detected**.
+- On **Build glossary**, under **Import from translated episodes**, click **Choose files…** and pick those translated `.ass` files, **or**
+- put them in a folder named `ref` inside your folder, or one or two levels above it. Polygluttony picks it up by itself and shows **ref/ folder found · 3 files**.
 
-Polygluttony takes the English names and terms out of those files and shows them for review. Delete anything wrong, then press **Generate glossary →**. While extracting, the AI is told to use your reference wording wherever a term matches.
+Polygluttony takes the names and terms out of those files and shows them for review. Hover a term and click ✕ to delete anything wrong. From then on, whenever Polygluttony finds names in this folder, it uses your wording where a term matches.
 
-The reference terms are kept in `glossary-reference.json`. Open them again later with **Reference terms** in the glossary.
+The terms are kept in `glossary-reference.json`. Open them again from the glossary's **···** menu → **Import from translated episodes…**, where you can also **Add more files…** or **Clear all**.
 
 ## Start from an existing glossary file
 
-**Start from an existing glossary…** (or **Import glossary…** later) loads a `glossary.json` from another folder. This is handy for a new season of a show you've already done. The file can have the full format shown [below](#the-file), or just the six categories.
+On **Build glossary**, **Import a glossary** → **Choose file…** loads a `glossary.json` from another folder. That's handy for a new season of a show you've already done. The file can have the full format shown [below](#the-file), or just the six categories. Imported terms count as yours and carry no **NEW** tag.
 
-## Editing
+## The workspace
 
-![The glossary editor: 232 terms, the categories explained, search, and the add-term row](images/glossary-editor.png)
+Once there's a glossary, the page is a table you edit in place.
 
-- **Change a translation:** double-click it, type, press <kbd>Enter</kbd>. <kbd>Esc</kbd> cancels.
-- **Add a term:** pick the category, type the source term and its translation, press **Add term**.
-- **Delete a term:** hover the row and click ✕.
-- **Find a term:** **Search terms…** matches the source or the translation.
+![The glossary workspace: the term table with NEW tags, category chips, search, the Show filter, and Improve and Add new episodes in the header](images/glossary.png)
 
-Every change saves straight away. To fix a source term or move a term to another category, delete it and add it again.
+Every change saves straight away. The header says **Saved**, or **Not saved · Retry** if a save failed.
 
-**Prefer your own editor?** **Open in editor** opens `glossary.json` in your system's default app. Save there and Polygluttony reloads it by itself.
+### Editing
 
-**Export** saves a copy of the glossary wherever you like.
+- **Change a translation or a term:** click it, type, press <kbd>Enter</kbd>. Enter also moves to the next row. <kbd>Esc</kbd> cancels; clicking away saves.
+- **Change the category:** pick another in the row's category menu.
+- **Add a term:** type it in the top row (**New term…**, then **Translation…**), pick the category, press **Add** or <kbd>Enter</kbd>.
+- **More:** each row's **···** menu has **Edit source**, **Move to**, **Look up this name online**, **Mark reviewed** and **Delete**.
+
+A term can only be in one category; adding one that's already there tells you where it is. A translation can't be empty; delete the term instead.
+
+When you change the translation of a term that finished episodes use, a message offers to **Retranslate** those lines, e.g. "Retranslate 14 lines that use 叶长生 in 3 episodes".
+
+### Finding terms
+
+- **Search** (<kbd>Ctrl</kbd>+<kbd>F</kbd>) matches the term or its translation. <kbd>Esc</kbd> clears it.
+- **Category chips** under the search show one category at a time, with counts. Hover one to see what goes in it.
+- **Show** narrows the list further:
+
+| Show | Lists |
+|---|---|
+| **All terms** | Everything |
+| **New, not reviewed yet** | Terms a build found that you haven't edited or marked reviewed |
+| **Changed by Tidy up or Look up** | What the last Tidy up or Look up names online you applied added or changed |
+| **Edited by you** | Terms you typed, edited, moved or imported, and changes you applied from **Improve** |
+
+### NEW terms
+
+Terms a build finds carry a **NEW** tag until you edit them or mark them reviewed. Mark one from its **···** menu, tick several and press **Mark reviewed**, or pick **Show: New, not reviewed yet** and press **Mark all 40 reviewed**.
+
+### Ticking rows
+
+Tick rows, or the box in the header for every row shown, and a bar appears:
+
+- **Move to** another category.
+- **Replace in translations…**: find and replace inside the glossary's translations, e.g. "Jiu Ying" → "Jiuying" in every term that has it. It lists each match with a tick, and changes nothing until you press **Replace in 6 terms**. It changes the glossary, not your translated subtitles.
+- **Tidy up** or **Look up names online** for just these terms. See [Improve](#improve-tidy-up-and-look-up-names-online).
+- **Mark reviewed**, if any of them are NEW.
+- **Delete**.
+
+### Undo and earlier versions
+
+Every change shows a message with **Undo**. <kbd>Ctrl</kbd>+<kbd>Z</kbd> undoes and <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redoes (<kbd>Cmd</kbd> on macOS). Undo covers this session. It starts over when `glossary.json` changes some other way: a build, a restore, an import, your text editor, or **Add to glossary** in an episode window.
+
+For anything bigger, Polygluttony saves a copy of the glossary before every bulk change: Tidy up, Look up names online, Add new episodes, Rebuild from scratch, Replace in translations, an import, a restore, and moving or deleting ticked rows. **···** → **Restore an earlier version…** lists them, newest first, with why each was taken and how many terms it had.
+
+![Restore an earlier version: copies saved before Tidy up, Add new episodes and a bulk edit](images/glossary-restore.png)
+
+The last 10 are kept. Restoring one saves a copy of what you have now first, so you can go back again.
+
+## Improve: Tidy up and Look up names online
+
+**Improve ▾** works on the glossary as it is. Your subtitle files aren't read again.
+
+- **Tidy up…** fixes inconsistent spellings and drops terms too generic to be useful (掌门, 山). It makes related terms match, so every 宗 becomes "Sect". It uses your **Tidy up** model.
+- **Look up names online…** searches the web for the names fans of this show already use. It needs a model that can search the web, set on [Models](Connecting-a-Model#look-up-names-online), and the show's name, which Polygluttony remembers for the folder. Without such a model the item is greyed out and the menu says where to set one up.
+
+How it goes:
+
+1. **Which terms?** Pick all terms, the ones you ticked (**Selected**), or **One category**. A smaller set is faster, cheaper and less likely to time out.
+2. Press **Tidy up 232 terms** (or **Look up 232 terms**). You can keep editing while it runs. **Stop** throws the run away and changes nothing.
+3. Review the **Proposed changes**: a new translation, a term to remove, a term to add, or a move to another category. Untick what you don't want.
+4. Press **Apply 11 changes**. Nothing is saved before that. A copy of the glossary is saved first, and **Undo** takes it all back.
+
+![Tidy up's proposed changes, ticked, with Discard and Apply at the bottom](images/glossary-improve.png)
+
+Terms marked **Yours** (ones you typed, edited or accepted before) start unticked, so Improve only changes your own work if you tick it. Closing the panel with changes left asks first, since getting them back means running it again.
+
+To check one name, use **Look up this name online** in its row's **···** menu.
 
 ## Adding new episodes
 
-When new episodes arrive, select them on the Project page, then **Update glossary**:
+New episodes usually go in through Translate on Episodes (see [New episodes](#new-episodes)). To add them to the glossary without translating, press **Add new episodes…**.
 
-![Update glossary: append to glossary, or re-generate from scratch](images/glossary-update.png)
+![The Add new episodes panel: the episodes not in the glossary yet are ticked](images/glossary-add-episodes.png)
 
-- **Append to glossary:** adds only terms you don't have yet. Every existing term keeps its translation, including the ones you edited.
-- **Re-generate from scratch:** throws the current glossary away and builds a new one. Your current glossary is saved first as `glossary.prev.json`.
+- The episodes the glossary hasn't read are ticked. The others say **in glossary**.
+- **Tidy up the new terms** (on by default) tidies what the scan finds.
+- Press **Scan 2 episodes**.
 
-> [!CAUTION]
-> With **Look up established names online** ticked, the lookup goes over the *whole* glossary, and its answers win. Even in **Append** mode it can change existing terms, including your own edits; the Append card says so while it's ticked. Leave it unticked when you append to a glossary you've corrected by hand.
+Only names the glossary doesn't have yet are added, marked **NEW**. Every existing term keeps its translation. There's no online lookup here: run **Improve** → **Look up names online…** afterwards and review its answers. When the scan finds new names, the list switches to **New, not reviewed yet** so you can check them.
 
-**Getting the old glossary back:** `glossary.prev.json` holds one backup, so each re-generate or import replaces the last one. Bring it back with **Import glossary…** and pick `glossary.prev.json`. The glossary it replaces becomes the new backup, so nothing is lost either way.
+## Rebuild from scratch
 
-## Normalize
+**···** → **Rebuild from scratch…** throws the current terms away and builds a new glossary from the episodes you pick, with **Tidy up** if you want it. Your edits go too. A copy is saved first, so **Restore an earlier version…** brings the old glossary back. Stopping a rebuild keeps the names found so far, in place of the old glossary.
 
-**Normalize** in the glossary toolbar tidies the whole glossary with your **Normalize** model. It removes entries that are too generic to be useful (掌门, 山), and makes related terms match, so every 宗 becomes "Sect". It doesn't rewrite translations that are already fine.
+## Import, export and your own editor
 
-Nothing is saved until you've reviewed it. A dialog shows what would be added, removed or modified; choose **Accept changes** or **Discard**.
+The **···** menu also has:
+
+- **Import a glossary…** replaces this glossary with a `glossary.json` you pick. A copy is saved first.
+- **Import from translated episodes…** opens the reference terms. See [above](#start-from-translations-you-already-have).
+- **Export…** saves a copy wherever you like.
+- **Open in your text editor** opens `glossary.json` in your system's default app. Save there and Polygluttony reloads it by itself. Terms you add this way count as found by the AI, not as yours.
+
+## When glossary.json has a mistake
+
+If `glossary.json` isn't valid JSON (a missing comma after a hand edit, say), Polygluttony won't change it. The Glossary page says where the mistake is, e.g. "glossary.json has a mistake on line 14.", with **Open in your text editor** and **Restore an earlier version…**. Fix it and save; the page reloads by itself.
+
+Until then, the glossary row on Episodes says "has a mistake on line 14" with **Fix it**, and translations don't use the glossary.
 
 ## How translation uses it
 
-- When you start a translation, Polygluttony loads `glossary.json` once. Edits made during a run apply from the next run.
-- Each batch of lines gets only the terms that actually appear in it. The terms are marked inline, like `星汉[→Xinghan]`, and for Chinese → English also listed as **mandatory** translations.
-- After translating, the [verify step](Reading-the-Results) checks that each term's agreed translation made it into the line. A miss counts toward drift.
+- When a run starts, Polygluttony loads `glossary.json` once. Edits made during a run apply from the next run.
+- Each batch of lines gets only the terms that appear in it. The terms are marked inline, like `星汉[→Xinghan]`, and the Chinese → English prompt also lists them as mandatory.
+- After translating, every line is checked. When a term is in the source line but its agreed translation isn't in the translation, the line is flagged, e.g. "叶长生" should be "Ye Changsheng" here, per your glossary. Missed terms are also one of the signs Verify uses to spot a translation wandering from the source. See [Reading the results](Reading-the-Results).
+- In an episode window, **Fix in glossary** opens that term on the Glossary page, and **Add to glossary** (select text, <kbd>Ctrl</kbd>+<kbd>E</kbd>) adds a new one without leaving the episode.
 
 ## World type
 
-The world type (xianxia, wuxia, historical or modern) is guessed from the subtitles when you open the folder. It tells the extraction which terms to focus on: cultivation realms for xianxia, sects and internal arts for wuxia, court titles for historical. Change it on the **Project** page if the guess is off.
+The world type (xianxia, wuxia, historical or modern) is guessed from the subtitles when you open the folder. It tells **Find names** which terms to focus on: cultivation realms for xianxia, sects and internal arts for wuxia, court titles for historical. Change it on **Episodes** under **Edit** if the guess is off.
 
 ## The file
 
@@ -110,4 +233,6 @@ The world type (xianxia, wuxia, historical or modern) is guessed from the subtit
 }
 ```
 
-A source term can only be in one category. Translations can't be empty or longer than 200 characters.
+A source term can only be in one category, and a translation can't be empty.
+
+What Polygluttony knows *about* the terms (where each came from, the NEW tags, which episodes the glossary has read, the show name) lives next to it in a hidden `.polygluttony` folder, with the last 10 versions. See [Folders & files](Folders-and-Files#what-gets-written).

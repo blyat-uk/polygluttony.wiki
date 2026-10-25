@@ -44,13 +44,14 @@ bun run build                                     # type-checks the interface, t
 | Path | What's there |
 |---|---|
 | `src-tauri/src/ass/` | Reading and writing `.ass` files, tag handling |
-| `src-tauri/src/translation/` | Batching, the translation pipeline, clean-up and verify |
-| `src-tauri/src/validation/` | Line markers, alignment and drift detection |
-| `src-tauri/src/glossary/` | Glossary building, normalize, web lookup, reference terms |
+| `src-tauri/src/translation/` | Batching, the translation pipeline, clean-up, Verify, Review and stored results |
+| `src-tauri/src/validation/` | Line markers, alignment and the line-by-line checks |
+| `src-tauri/src/glossary/` | Building the glossary, Tidy up, Look up names online, imported terms, version history |
 | `src-tauri/src/llm/` | The Anthropic, OpenAI and Gemini clients |
+| `src-tauri/src/config/` | Settings, the model library, setup export and import |
 | `src-tauri/prompts/` | The built-in prompts |
-| `src/features/` | One folder per page of the app |
-| `src/episode/` | The live episode window |
+| `src/features/` | The pages of the app (`connections` is the Models page), plus shared pieces |
+| `src/episode/` | The episode window: watching a run, reviewing an episode |
 
 ## Releases
 

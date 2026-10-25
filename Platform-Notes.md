@@ -35,4 +35,6 @@ Polygluttony is the same app everywhere. What differs is mostly the first launch
 ## Everywhere
 
 - The app checks for nothing in the background: no update checks, no telemetry. New versions are on the [releases page](https://github.com/blyat-uk/polygluttony/releases). See [Privacy & your data](Privacy-and-Your-Data).
-- The version you're running is shown at the bottom right of the window (`core 2.1.0`, for example).
+- The version you're running is shown at the bottom right of the window (`3.0.0`, for example).
+- Keyboard shortcuts use Ctrl on Windows and Linux and Cmd on macOS. The **Help** page lists them.
+- When a run ends while Polygluttony isn't the active window, it sends a desktop notification. It asks for permission once, the first time; if you say no, it doesn't ask again. You can change that in your system's notification settings.

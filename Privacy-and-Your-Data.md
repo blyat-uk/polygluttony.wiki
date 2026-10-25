@@ -10,20 +10,20 @@ Polygluttony has **no telemetry, no analytics, no crash reporting and no update 
 | `localhost:11434` / `localhost:1234` | Ollama / LM Studio, on your own computer |
 | The address you entered | Only for an **Other** model |
 
-That's every request it makes: connecting (one tiny test message), loading the model list, building a glossary and translating. The **Get a key at…** links open in your browser, and only when you click them.
+That's every request it makes: testing a model (one tiny message), loading the model list, the glossary steps and translating. The **Get a key at…** links open in your browser, and only when you click them. The desktop notification at the end of a run comes from your own system.
 
-**Web search** happens on the provider's side, using its own search tool. Polygluttony doesn't visit any website itself.
+**Look up names online** happens on the provider's side, using its own search tool. Polygluttony doesn't visit any website itself.
 
 ## What gets sent
 
 | Step | Sent to the model |
 |---|---|
-| **Translate** | The prompt, your tone, the dialogue text of each batch, the glossary terms in that batch, and up to 7 earlier lines with their translations for context |
+| **Translate** | The prompt, your tone, the dialogue text of each batch, the glossary terms in that batch, and up to 7 earlier lines with their translations for context. **Retranslate line** in an episode window works the same way. |
 | **Verify** | A sample of source lines with their translations |
-| **Extract names** | The dialogue text, plus any reference terms you imported |
-| **Normalize** | The glossary terms, one category at a time |
-| **Web search** | The whole glossary, plus what you typed in the lookup box |
-| **Reference import** | The dialogue of the translated files you picked |
+| **Find names** | The dialogue text of the episodes being read, plus any terms from your translated episodes |
+| **Tidy up** | Glossary terms, one category at a time: the new ones in a build, or the ones you picked under **Improve** |
+| **Look up names online** | The show name, and the glossary terms it should check |
+| **Import from translated episodes** | The dialogue of the translated files you picked |
 
 **Never sent:** file names, folder paths, styles, timings, fonts or anything else from the file's header. Formatting tags are removed from the text before it goes out.
 
@@ -35,7 +35,10 @@ Keys are stored in `config.json` in Polygluttony's data folder (below), **as pla
 
 There's one saved key per cloud provider. Removing the last model from a provider deletes its key.
 
-**Connections → Export…** writes your keys into the export file, also as plain text. That file never leaves your computer unless you move it. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+Two more files hold your keys, also as plain text:
+
+- **Models → Export setup…** writes them into the export file. That file never leaves your computer unless you move it. See [Moving to another computer](Connecting-a-Model#moving-to-another-computer).
+- **Models → Import setup…** first saves the setup it replaces as `setup-backup-*.zip` in the data folder, so you can undo the import. The newest 3 are kept.
 
 ## Where your data lives
 
@@ -49,13 +52,17 @@ Inside it:
 
 | File | Holds |
 |---|---|
-| `config.json` | Your models, API keys, and per-step settings |
-| `projects.json` | Recent folders, and each folder's languages, tone, world type and file selection |
+| `config.json` | Your models, API keys, per-step settings and default languages |
+| `projects.json` | Recent folders, and each folder's languages, world type, tone and whether its glossary tick is on |
+| `results/` | Each episode's last result: its status, open issues and translated lines. This is what **Review** and **Resume** use, so they work after a restart. |
 | `prompts/` | Prompts you changed on the [Prompts](Custom-Prompts) page |
+| `setup-backup-*.zip` | Only after an **Import setup…**: the setup it replaced, API keys included |
 | `config.v1.backup.json` | Only if you upgraded from 1.x: your old settings, kept once before converting them |
+
+`results/` holds copies of your dialogue and its translations. It stays on your computer like everything else here.
 
 There are no log files. The **Logs** panel lives in memory and is gone when you close the app.
 
 ## In your subtitle folders
 
-Translations, `glossary.json`, `glossary.prev.json` and `glossary-reference.json`. Uninstalling leaves them where they are. See [Folders & files](Folders-and-Files#what-gets-written).
+Translations, `glossary.json`, `glossary-reference.json`, and a hidden `.polygluttony` folder with the glossary's notes and its last 10 versions. A folder used with 2.x may also have `glossary.prev.json`. Uninstalling leaves them where they are. See [Folders & files](Folders-and-Files#what-gets-written).

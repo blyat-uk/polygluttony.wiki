@@ -1,7 +1,5 @@
 The tone decides how the dialogue *sounds*: plain and natural, or steeped in a genre's style. Same line, five deliveries:
 
-![One line in five tones: Standard, Xianxia, Wuxia, Comedic, Funny](images/tones.png)
-
 | Tone | 你算什么东西 |
 |---|---|
 | **Standard** | "Who do you think you are?" |
@@ -62,10 +60,14 @@ Played for laughs, in the style of an abridged parody. Accuracy comes second: an
 
 ## Choosing one
 
-- Set it per folder, on the **Project** page or at the top right of the **Translate** page. The dropdowns list tones in lowercase.
-- A new folder starts with the tone that matches its [world type](Glossary#world-type): xianxia → xianxia, wuxia → wuxia, anything else → standard.
+The tone is a folder setting, on the **Episodes** page. Click **Edit** next to the settings line ("Chinese → English · World type: Xianxia · Tone: Xianxia") and pick a **Tone**. The settings start open the first time you open a folder.
+
+![The Tone choice in the folder settings](images/tones.png)
+
+- A new folder starts with the tone that matches its [world type](Glossary#world-type): Xianxia → Xianxia, Wuxia → Wuxia, anything else → Standard.
 - Changing the world type changes the tone with it, unless you've already picked a tone yourself.
-- The tone applies to every file in the run.
+- The tone applies to every episode in the run. While a run is going in that folder, the settings wait until it's done.
+- [Resume](Translating#stopping-and-resuming) only carries on from lines made with the same tone. Change the tone and a stopped episode starts again from the top.
 
 ## Making your own
 
