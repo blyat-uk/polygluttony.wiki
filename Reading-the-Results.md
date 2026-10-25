@@ -33,7 +33,7 @@ Each issue shows:
 To work through them, press **Review** on the row. See [Reviewing in the episode window](#reviewing-in-the-episode-window).
 
 > [!NOTE]
-> Episodes translated before Polygluttony 3.0.0 have no stored result. Their row says **Needs a look** without a count or issues, and the episode window has nothing to review. Fix their `.warning.` file in your subtitle editor, or translate them again.
+> Episodes translated before Polygluttony 3.0.0 have no stored result. Their row says **Needs a look** without a count or issues, and the episode window says the episode has a translation but no record of how it went. Fix their `.warning.` file in your subtitle editor, or translate them again to review them line by line.
 
 ## The issue types
 
