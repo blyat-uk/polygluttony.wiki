@@ -14,10 +14,10 @@ From top to bottom:
 | Part | What it does |
 |---|---|
 | **Folder name and path** | **Rescan** reads the folder again. **Switch folder ▾** lists your recent folders, plus **Open another…** and **Close folder**. |
-| **Settings line** | Sums up the folder, such as *Chinese → English · World type: Xianxia · Tone: Xianxia*. **Edit** opens **Source language**, **Target language**, **World type** and **Tone**. It starts open the first time you open a folder. |
+| **Settings line** | Sums up the folder, such as *Chinese → English · World type: Xianxia · Tone: Xianxia*. **Edit** opens **Source language**, **Target language**, **World type**, **Tone** and **Lines to translate**. It starts open the first time you open a folder. |
 | **Glossary row** | Chinese sources only. What the glossary covers, and a way in. See [The glossary step](#the-glossary-step). |
 | **Select:** | **All** · **New** · **Needs a look** · **None**, then how many episodes are ticked. |
-| **Episode list** | One row per episode: its name, number of lines and status. |
+| **Episode list** | One row per episode: its name, number of lines to translate and status. See [Which lines are translated](Folders-and-Files#which-lines-are-translated). |
 | **Footer** | The gold button, a time estimate, and **Logs**. |
 
 A few things worth knowing:

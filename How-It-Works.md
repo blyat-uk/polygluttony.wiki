@@ -15,7 +15,7 @@ A glossary is a list of names and terms with one agreed translation each, so 叶
 
 While **Build a glossary first** is ticked (it is by default), the gold button builds the glossary before translating, or adds the new episodes to the one you have. It uses up to three AI steps:
 
-1. **Find names** reads every line of the ticked episodes and pulls out characters, places, techniques, items, organizations and cultivation terms.
+1. **Find names** reads the lines to translate of the ticked episodes and pulls out characters, places, techniques, items, organizations and cultivation terms.
 2. **Tidy up** fixes inconsistent spellings and drops terms too generic to be useful. It's on for this step.
 3. **Look up names online** finds the names fans already use for the show, so your glossary matches the wikis. It's optional and only runs when you start it from the **Glossary** page.
 
@@ -24,6 +24,8 @@ Adding episodes only adds new terms. Terms already in the glossary, including th
 The result is a `glossary.json` in your folder, plus a hidden `.polygluttony` folder that remembers where each term came from, which episodes the glossary has read, and its last 10 versions. More: [The glossary](Glossary).
 
 ## 3. Translating
+
+Only the lines that need translating are sent: a sign repeated frame by frame goes once, and karaoke effects, drawings, empty lines and any style you unticked stay as they are. See [Which lines are translated](Folders-and-Files#which-lines-are-translated).
 
 Each episode is cut into batches of lines: 100 per request by default, 40 for models on your own computer. Each batch goes to your **Translate** model together with:
 
@@ -70,4 +72,4 @@ Each of the five jobs above is a "step" on the **Models** page. They can all use
 
 ## What reaches the AI
 
-Only dialogue text, glossary terms, your tone and the prompt, plus the show's name if you use **Look up names online**. File names, folder paths, styles, timings and fonts never leave your computer. Details: [Privacy & your data](Privacy-and-Your-Data).
+Only the text of the lines to translate, glossary terms, your tone and the prompt, plus the show's name if you use **Look up names online**. File names, folder paths, styles, timings and fonts never leave your computer. Details: [Privacy & your data](Privacy-and-Your-Data).

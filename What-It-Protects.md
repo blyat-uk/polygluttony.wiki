@@ -64,4 +64,6 @@ So you know where your own eyes are still needed:
 - The AI check reads a **sample** of lines, and it's deliberately lenient. It catches translations that are clearly off, not ones that are merely clumsy.
 - Tags in the **middle** of a line go back at the same relative position, which may not be next to the same word.
 - Embedded fonts (`[Fonts]`) and `Comment:` lines aren't carried over.
+- Signs are translated in their own style and font. A sign font may have no letters for your target language, and a mask drawn around the original words won't fit longer ones. Untick the style under **Lines to translate** to keep those signs as they are. See [Which lines are translated](Folders-and-Files#which-lines-are-translated).
+- Karaoke song effects are never translated: they're split into syllables, and a syllable can't be translated on its own.
 - A translation you change in another editor isn't checked again. The issues Polygluttony found stay with the episode (they're stored, so they survive a restart), and Review won't write over a file that was changed outside Polygluttony.

@@ -29,10 +29,31 @@ The top of **Episodes** sums up the folder's settings in one line, like "Chinese
 | **Target language** | What to translate into. Changing the pair also makes it the default for new folders. |
 | **World type** | Chinese sources only: xianxia, wuxia, historical or modern. Steers the [glossary](Glossary#world-type) and sets the tone. |
 | **Tone** | How the dialogue reads. See [Tones](Tones). |
+| **Lines to translate** | The folder's styles, each with a tick, a sample line and how many lines it adds across the folder. Untick a style to keep its lines as they are. Only shown when there's something to choose or explain. See [Which lines are translated](#which-lines-are-translated). |
 
-The settings wait while a run is going in the folder. They're remembered per folder, in Polygluttony's own data folder, along with whether the glossary tick next to the button is on. Which episodes are ticked isn't kept: every time a folder opens, the episodes without a translation are ticked.
+The settings wait while a run is going in the folder. They're remembered per folder, in Polygluttony's own data folder, along with whether the glossary tick next to the button is on and which styles you unticked. Which episodes are ticked isn't kept: every time a folder opens, the episodes without a translation are ticked.
 
 Opening a folder writes nothing into it. Files appear there once you build a glossary or translate.
+
+## Which lines are translated
+
+Typeset releases carry far more lines than the dialogue. A sign that moves across the screen is often one line per frame, sometimes twice over for a border layer, and karaoke effects split every song into syllables. Polygluttony sends the model only what needs translating:
+
+| Lines | What happens |
+|---|---|
+| Lines in a ticked style | Translated. |
+| The same sign, frame after frame | Translated once. Every frame gets that translation, each with its own position and effects. "The same" means the same words, style and actor, placed on screen (`\pos`, `\move`, a clip) with no gap between the frames, or a copy on another layer at the same moment. Spoken lines that say the same thing, like "I see.", are each translated on their own, even back to back. |
+| Karaoke effects (Effect `fx`, one line per syllable) | Kept as they are. A syllable on its own can't be translated. A whole lyric line, even one timed with `\k`, is translated like any line; untick its style (often **OP** or **ED**) to keep the song as it is. |
+| Drawings (`\p1`) and lines with no words | Kept as they are. |
+| Lines in a style you unticked | Kept as they are. |
+
+For example, the first episode of one typeset release has 8,264 lines, and 289 of them are translated.
+
+![Lines to translate: each style with a tick, a sample line and its count, and what is always kept](images/episodes-lines.png)
+
+The **Lines** column on **Episodes** and the time estimate count only the lines to translate, and the glossary step reads the same lines. In the episode window, the line count says how many lines the file has in all.
+
+Signs are translated in their own style, so they keep their font. If that font has no letters for your target language, or a sign is revealed by a mask drawn around the original words, untick its style to keep those signs as they are.
 
 ## What gets written
 
@@ -71,11 +92,11 @@ Fixes made in the episode window are more careful: if the file was changed in an
 
 Your source file is only ever read, never changed. In the translated copy:
 
-**Translated:** the text of every `Dialogue:` line, whatever its style.
+**Translated:** the text of the `Dialogue:` lines described in [Which lines are translated](#which-lines-are-translated).
 
-**Kept exactly:** `[Script Info]`, `[V4+ Styles]`, and each line's layer, start and end time, style, actor, margins and effect.
+**Kept exactly:** `[Script Info]`, `[V4+ Styles]`, each line's layer, start and end time, style, actor, margins and effect, and every line that isn't translated.
 
-**Tags:** override tags like `{\an8}` and `{\pos(…)}` are taken out before translating and put back afterwards. A tag at the start or end of a line goes back exactly there. A tag in the middle of a line goes back at the same relative position, which can put it next to a slightly different word, since a translation rarely has the same word order.
+**Tags:** override tags like `{\an8}` and `{\pos(…)}`, and comments in braces like `{=8}`, are taken out before translating and put back afterwards. A tag at the start or end of a line goes back exactly there. A tag in the middle of a line goes back at the same relative position, which can put it next to a slightly different word, since a translation rarely has the same word order.
 
 **Changed:**
 

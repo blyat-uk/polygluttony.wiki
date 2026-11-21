@@ -218,9 +218,16 @@ The row shows the reason, and **Logs** has the details. The usual ones:
 - **"… kept failing on its side, so no line got translated."** The provider is having trouble. Try again later.
 - **"No reply could be used, so no line got translated."** The model's answers didn't follow the line format. Try fewer **Lines per request**, or a stronger model.
 - **"This file has no dialogue lines."** There's nothing to translate in it.
+- **"Nothing in this file is left to translate: …"** All its lines are song effects, drawings, or styles you unticked under **Lines to translate**. Tick a style there (**Edit** next to the settings line).
 - **"Couldn't write …"** The folder is read-only or the disk is full.
 
 Press **Try again** in the banner, or **···** → **Translate again** on the row.
+</details>
+
+<details>
+<summary><b>Some lines in the translation are still in the original language</b></summary>
+
+Karaoke song effects, drawings and lines with no words are always kept as they are. So is every style you unticked under **Lines to translate** (**Edit** next to the settings line on **Episodes**). Tick the style and translate the episode again. See [Which lines are translated](Folders-and-Files#which-lines-are-translated).
 </details>
 
 <details>
